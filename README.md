@@ -1,199 +1,121 @@
+# MY-Easy-Pic-Bed
 
-[您可以进入项目的官方网站获取更多帮助](http://my-easy-pic-bed.ringotek.cn)
-# (For users who speak English, there is an readme.md in English edition, please roll down the page to read)
+MY-Easy-Pic-Bed 是一个基于 Python 3 和 Flask 的轻量级个人图床。它在本机运行 Web 服务，将上传文件保存到 `pics/` 目录，并通过固定 URL 提供访问，适合在 Markdown 笔记或博客中引用图片。
 
-# 这是啥？
+> 当前默认只监听本机地址 `127.0.0.1`。除非另行配置认证、访问控制和其他安全措施，否则不要将服务暴露到公网。
 
-&nbsp;
+## 功能简介
 
-MY-Easy-Pic-Bed 是一款轻量级的图床服务器软件，采用Apache lincense 2.0开源。它基于Python3.8和Flask框架开发，基本不需要配置，就能在您的电脑上搭建一个图床。当然，您也可以将它移动到您的服务器上，成为可以对外提供服务的图床。
+- 通过网页上传文件，并显示生成的访问链接。
+- 提供 `/local_pic_host` 上传 API，可供 Quicker、PicGo 等外部工具调用。
+- 通过 `/uploads/<文件名>` 访问上传目录中的文件。
+- 图片文件以 `pics/` 文件夹为准，也可以手动复制、整理或删除；直链由文件名映射到该目录中的文件。
+- SQLite 仅保存上传记录并为首页提供记录数，不保存图片内容，也不参与直链访问。
 
-&nbsp;&nbsp;
+## 环境要求
 
-# 有啥用？
+- Python 3
+- Flask（安装命令：`python -m pip install Flask`）
+- Windows 启停脚本还需要 Windows PowerShell
 
-&nbsp;
+## 启动与停止
 
-MY-Easy-Pic-Bed 是专门为喜欢在电脑上使用markdown写博客、写笔记的同学们设计的。有了它，你再也不需要担心你的文章的插图会因为文件路径的改变而需要重新配置链接。
+### Windows
 
-&nbsp;
+在项目根目录双击：
 
-你只需要把图片放到 MY-Easy-Pic-Bed 之中，就只需要在Markdown文件中插入程序返回的地址即可插入图片！
+- `start.bat`：后台启动 `app.py`。脚本会切换到项目目录，并尝试使用 `python.exe` 或 `py.exe`。
+- `stop.bat`：根据项目 PID 文件停止服务，不会通过进程映像名结束所有 Python 程序。
 
-&nbsp;
+启动后默认访问 <http://127.0.0.1:8888>。启动日志写入项目目录下的 `pics-bed.log` 和 `pics-bed-error.log`；如服务无法访问，请先查看错误日志。停止脚本只适用于通过当前 `start.bat` 启动且 PID 文件仍有效的服务。
 
-你可能会说，我直接把图片统一放置在一个文件夹里不就好了吗？
+也可以在项目根目录运行：
 
-&nbsp;
-
-的确，但是如果你使用了MY-Easy-Pic-Bed，你就可以很方便地在多台计算机之间移动你的笔记，而无需关心文件存储位置的问题。试想一下，如果把文件放置在一个文件夹里而不是使用 MY-Easy-Pic-Bed ，你在更换电脑的时候，需要重新配置每篇文章的图片链接！这可是极大的工作量！
-
-&nbsp;
-
-没事，现在有了 MY-Easy-Pic-Bed ，这一切都只需要交给它，你只需要专心于写作即可！
-
-&nbsp;
-
-
-
-# 怎么在笔记中使用 MY-Easy-Pic-Bed ？
-
-&nbsp;
-
-你只需要把图片传至你的 MY-Easy-Pic-Bed ，然后把它返回的链接填写到Markdown文件之中。
-
-&nbsp;
-
-当更换电脑的时候，你只需要把 MY-Easy-Pic-Bed 的文件目录以及你的笔记复制到新电脑，然后运行 MY-Easy-Pic-Bed 和文本编辑器。你又可以像在之前的电脑上一样使用你的笔记了！
-
-&nbsp;&nbsp;
-
-###### 注意，在您编辑笔记的过程中，需要一直打开 MY-Easy-Pic-Bed 以确保图片能正常显示。不过请你放心，这并不会对你的电脑的流畅度造成丝毫影响！
-
-&nbsp;&nbsp;
----
-title: 安装MY-Easy-Pic-Bed
-date: 2020-11-16 21:44:27
-tags: document
-
----
-
-# 开始之前
-
-## 环境准备
-
-请您提前在您的计算机上安装python 3.8
-
-然后
-
-在控制台中输入
-
-```
-pip install flask
+```bat
+python app.py
 ```
 
-# 下载 MY-Easy-Pic-Bed
+### Linux / macOS
 
-首先，您需要在github上下载本项目到您的计算机
+在项目根目录运行：
 
-```
-git clone https://github.com/fslongjin/My-Easy-Pic-Bed.git
-```
-
-### 中国大陆下载加速
-
-如果您位处中国大陆，您可以通过以下命令来加速您的下载
-
-```
-git clone https://gitclone.com/github.com/fslongjin/My-Easy-Pic-Bed.git
-```
-
-# 
-
-nbsp;nbsp;
-
-
-# 开始之前
-
-&nbsp;
-
-## 请您先安装 MY-Easy-Pic-Bed
-
-&nbsp;
-
-# 运行MY-Easy-Pic-Bed
-
-&nbsp;
-
-至此，安装结束了！看来，My-Easy-Pic-Bed真的是有史以来最容易安装的图床软件！
-
-&nbsp;
-
-### 对于Windows平台
-
-您只需要双击 startProgram.exe 即可运行MY-Easy-Pic-Bed ！
-
-&nbsp;
-
-### 对于Linux平台
-
-您需要在MY-Easy-Pic-Bed的根目录下打开终端，然后执行以下命令：
-
-```
+```bash
 python3 app.py
 ```
 
-于是，程序就成功启动了！
+Windows 的 `.bat` 脚本不能用于 Linux 或 macOS。
 
+### Windows 开机自启
 
--------------------------------
-English Edition
+可在 Windows“任务计划程序”中创建登录触发任务，操作指向项目的 `start.bat`，并将“起始于”设置为项目根目录。也可以将该批处理文件的快捷方式放入当前用户的启动文件夹。这些方式是在用户登录时启动，不是登录前作为 Windows 系统服务运行。
 
-[You can visit the official website of this project for more help](http://my-easy-pic-bed.ringotek.cn)
-# What is this?
- 
-My-Easy-Pic-Bed is a lightweight pic bed server software, which is open source with Apache lincense 2.0. It is based on Python 3.8 and flask framework, basically no configuration, you can build a pic bed on your computer. Of course, you can also move it to your server and become a pic bed for external services.
-  
-# What is the use?
- 
-My-Easy-Pic-Bed is designed for students to write notes on their computers. With it, you no longer need to worry that the illustrations of your article will need to be reconfigured due to changes in file paths.
- 
-You just need to put the picture in my easy pic bed and just insert the address returned by the program in the markdown file to insert the picture!
- 
-You might say, I just put the pictures in one folder?
- 
-Yes, but if you use My-Easy-Pic-Bed, you can easily move your notes between multiple computers without having to worry about where the files are stored. Imagine if you put the files in a folder instead of my easy pic bed, you need to reconfigure the image links of each article when you change your computer! It's a lot of work!
- 
-It's OK, now that you have my easy pic bed, all you need to do is hand it over. You just need to concentrate on your writing!
- 
-#How to use my easy pic bed in notes?
- 
-You just need to send the picture to your My-Easy-Pic-Bed and fill in the markdown file with the link it returns.
- 
-When changing the computer, you just need to copy my easy pic bed file directory and your notes to the new computer, and then run my easy pic bed and text editor. You can use your notes again as you did on your previous computer!
-  
-######Note that you need to keep my easy pic bed open as you edit your notes to make sure the pictures are displayed properly. However, please rest assured that this will not affect the fluency of your computer at all!
-  
----
-Title: installing My-Easy-Pic-Bed
-date: 2020-11-16 21:44:27
-tags: document
----
-# Before you start
-# Environmental preparation
-Please install Python 3.8 on your computer in advance
-then
-Enter in the console
-` ` ` `
-pip install flask
-` ` ` `
-# Download my easy pic bed
-First, you need to download the project to your computer on GitHub
-` ` ` `
-git clone  https://github.com/fslongjin/My-Easy-Pic-Bed.git
-` ` ` `
-Chinese mainland download and accelerate
-If you are in Chinese mainland, you can accelerate your download by following commands.
-` ` ` `
-git clone  https://gitclone.com/github.com/fslongjin/My-Easy-Pic-Bed.git
-` ` ` `
+## 配置
 
-nbsp;
-nbsp;
-# Before you start
- 
-# Please install My-Easy-Pic-Bed first
- 
-##Run My-Easy-Pic-Bed
- 
-At this point, the installation is over! It seems that My-Easy-Pic-Bed is the easiest pic bed software ever installed!
- 
-### For Windows platform
-You just double-click startProgram.exe to run My-Easy-Pic-Bed!
- 
-### For Linux platform
-You need to open the terminal in the root directory of My-Easy-Pic-Bed and execute the following command:
-` ` ` `
-python3  app.py
-` ` ` `
-So, the program started successfully!
+在 `config.ini` 中配置：
+
+| 配置项 | 作用 | 当前值 |
+| --- | --- | --- |
+| `running_domain` | Flask 监听地址 | `127.0.0.1` |
+| `port` | 服务端口 | `8888` |
+| `max_length` | 单个请求体大小上限，单位 MB | `10` |
+
+`running_domain = 127.0.0.1` 表示只接受本机访问。若修改监听地址，请先了解网络暴露带来的安全影响。程序使用当前工作目录下的 `pics/` 作为上传目录；官方 `start.bat` 会切换到项目目录后启动，手动启动时也应从项目根目录执行，否则可能读写另一个 `pics/` 文件夹。
+
+## 上传和访问图片
+
+### 网页上传
+
+打开首页，选择文件并上传。当前允许的文件扩展名为 `txt`、`pdf`、`png`、`jpg`、`jpeg`、`gif`。程序按扩展名判断是否接受，并不验证文件的实际内容类型。网页上传会生成新文件名，避免普通情况下的重名覆盖，并在页面中显示直链。
+
+### 外部工具 API
+
+向 `POST /local_pic_host` 发送 `multipart/form-data` 请求，文件字段名为 `file`。成功响应示例：
+
+```json
+{"file_data":"http://127.0.0.1:8888/uploads/example.png"}
+```
+
+该 API 当前保留上传文件的原始文件名，因此同名上传可能覆盖 `pics/` 中已有文件。使用时应确保文件名唯一。该路由目前也声明了 GET 方法，但 GET 分支存在未定义变量问题；请只使用 POST。
+
+返回链接中的主机和端口来自配置。当前 `127.0.0.1` 链接只适用于运行服务的本机；局域网中其他设备通常不能通过该地址访问。
+
+### 直链访问与文件夹管理
+
+直链格式为：
+
+```text
+http://127.0.0.1:8888/uploads/<文件名>
+```
+
+`/uploads/<文件名>` 直接从 `pics/` 目录读取文件，不查询数据库。因此，手动放入正确 `pics/` 目录的文件，只要 URL 中使用完全一致的文件名，就可以通过直链访问；直接删除文件会使其直链返回 404。
+
+## SQLite 数据库
+
+数据库文件为 `instance/my-easy-pic-bed.sqlite`，表结构由 `schema.sql` 定义。数据库记录网页/API 上传的文件名和创建时间，首页显示的图片数量也是数据库记录数。
+
+数据库不存储图片文件，也不自动扫描文件夹。手动复制或删除文件不会同步更新数据库，所以首页计数可能与 `pics/` 中的实际文件数不同。当前代码仍在首页查询数据库、在上传时写入数据库；若希望完全停用 SQLite，需要先同步修改这些代码，不能只删除数据库文件。
+
+注意：`schema.sql` 的初始化逻辑会删除并重建 `pics` 表，可能清除数据库记录；执行前应备份。
+
+## 项目文件
+
+- `app.py`：Flask 应用、网页/API 上传、直链路由和开发服务器入口。
+- `config.ini`：运行配置。
+- `templates/`、`static/`：网页模板和前端静态资源。
+- `pics/`：运行时图片目录（首次运行时创建）。
+- `db.py`、`schema.sql`、`instance/`：SQLite 记录及初始化逻辑。
+- `start.bat`、`stop.bat`：Windows 启动和停止脚本。
+
+## 当前实现的限制
+
+- 应用使用 Flask 内置开发服务器 `app.run()`，主要适用于个人本机使用，不是生产级部署方案。
+- 没有登录认证、访问控制、上传频率限制或存储配额；不要直接作为公开图床使用。
+- `/local_pic_host` 的错误响应格式尚未统一，且 GET 分支需要修复。
+- 文件保存和数据库写入是分开的操作，数据库写入失败时可能出现磁盘文件已保存但数据库记录未写入的情况。
+- Windows 批处理脚本的启动、停止行为应在目标 Windows 环境中验证；日志可用于排查启动错误。
+
+## License
+
+本项目使用 Apache License 2.0，详见 [LICENSE](LICENSE)。
+
+项目官网：<http://my-easy-pic-bed.ringotek.cn>
